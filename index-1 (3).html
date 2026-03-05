@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HANA — Premium Web Design Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --ink:#080810;--ink2:#10101A;--ink3:#181826;--ink4:#201E2E;
+  --gold:#D4A843;--gold2:#F0C96B;
+  --txt:#EDE8DC;--sub:#B8B0A0;--dim:#888078;
+  --border:rgba(212,168,67,.22);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--txt);overflow-x:hidden}
+::selection{background:var(--gold);color:var(--ink)}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:rgba(212,168,67,.5)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 5%;transition:all .4s}
+nav.solid{background:rgba(8,8,16,.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:.9rem 5%}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--gold);letter-spacing:.1em;text-decoration:none}
+.nav-mid{display:flex;gap:2rem;list-style:none}
+.nav-mid button{background:none;border:none;font-family:'DM Sans',sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sub);cursor:pointer;padding:0;transition:color .25s}
+.nav-mid button:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.lang-bar{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--border)}
+.lang-bar button{background:none;border:none;font-family:'DM Sans',sans-serif;font-size:.65rem;letter-spacing:.1em;color:var(--sub);cursor:pointer;padding:.3rem .6rem;transition:all .2s}
+.lang-bar button.on{background:var(--gold);color:var(--ink);font-weight:600}
+.nav-cta{background:var(--gold);color:var(--ink);border:none;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:.55rem 1.3rem;transition:all .3s}
+.nav-cta:hover{background:var(--gold2)}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 5%;gap:4rem;position:relative;overflow:hidden}
+.h-glow{position:absolute;top:-15%;left:-8%;width:55%;height:75%;background:radial-gradient(ellipse,rgba(212,168,67,.07),transparent 65%);pointer-events:none}
+.h-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,168,67,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,67,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.h-left{position:relative;z-index:2;padding-top:6rem}
+.h-eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem}
+.h-eyebrow-line{width:28px;height:1px;background:var(--gold);flex-shrink:0}
+h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,5.5vw,5rem);font-weight:900;line-height:1.05;margin-bottom:1.6rem;color:var(--txt)}
+h1 em{font-style:italic;color:var(--gold2)}
+h1 .stroke{-webkit-text-stroke:1.5px var(--gold);color:transparent}
+.h-desc{font-size:.95rem;line-height:1.85;color:var(--sub);max-width:460px;margin-bottom:2.8rem}
+.h-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--ink);border:none;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:1rem 2.2rem;transition:all .3s;position:relative;overflow:hidden}
+.btn-gold::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.18);transform:scaleX(0);transform-origin:left;transition:.35s}
+.btn-gold:hover::after{transform:scaleX(1)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,168,67,.3)}
+.btn-border{background:transparent;color:var(--txt);border:1.5px solid rgba(255,255,255,.2);font-family:'DM Sans',sans-serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:1rem 2.2rem;transition:all .3s}
+.btn-border:hover{border-color:var(--gold);color:var(--gold)}
+/* hero device */
+.h-right{position:relative;z-index:2;padding-top:6rem;display:flex;align-items:center;justify-content:center}
+.device{width:320px;height:390px;background:var(--ink3);border:1px solid var(--border);position:relative;overflow:hidden}
+.d-bar{position:absolute;top:0;left:0;right:0;height:30px;background:var(--ink4);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 12px;gap:5px}
+.d-dot{width:8px;height:8px;border-radius:50%}
+.d-body{position:absolute;top:30px;inset:30px 0 0;padding:1rem;display:flex;flex-direction:column;gap:.65rem}
+.d-hero-blk{height:88px;background:linear-gradient(135deg,rgba(212,168,67,.1),rgba(212,168,67,.03));border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.d-hero-blk span{font-family:'Playfair Display',serif;font-size:.9rem;color:var(--gold);letter-spacing:.12em}
+.d-row{display:grid;grid-template-columns:2fr 1fr;gap:.6rem}
+.d-blk{height:52px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);animation:shimmer 2.4s ease infinite}
+.d-blk:nth-child(2){animation-delay:.5s}
+.d-lines{display:flex;flex-direction:column;gap:.42rem}
+.d-ln{height:7px;background:rgba(255,255,255,.06);border-radius:1px;animation:shimmer 2.4s ease infinite}
+.d-ln:nth-child(1){width:82%}
+.d-ln:nth-child(2){width:65%;animation-delay:.4s}
+.d-ln:nth-child(3){width:48%;animation-delay:.8s}
+.d-badge{position:absolute;bottom:14px;right:-6px;background:var(--gold);color:var(--ink);padding:.45rem .9rem;font-size:.6rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.d-tag{position:absolute;top:46px;left:-8px;background:var(--ink4);border:1px solid var(--border);padding:.45rem .75rem}
+.d-tag-n{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--gold);line-height:1}
+.d-tag-l{font-size:.48rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+/* TICKER */
+.ticker{background:var(--gold);padding:.55rem 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;gap:3rem;animation:ticker 20s linear infinite}
+.t-item{font-family:'Playfair Display',serif;font-size:.75rem;font-style:italic;color:var(--ink);font-weight:700;display:flex;align-items:center;gap:1rem}
+.t-item::after{content:'◆';font-style:normal;font-size:.45rem}
+
+/* STATS */
+.stats-bar{background:var(--ink2);padding:4rem 5%;border-bottom:1px solid var(--border)}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.stat-sep{border-right:1px solid var(--border)}
+.stat-n{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--gold);line-height:1;margin-bottom:.45rem}
+.stat-l{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sub)}
+
+/* SECTIONS */
+section{padding:7rem 5%}
+.si{max-width:1100px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.8rem;font-size:.63rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--gold);flex-shrink:0}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.5rem);font-weight:900;line-height:1.08;margin-bottom:3.5rem;max-width:620px;color:var(--txt)}
+.sec-title em{font-style:italic;color:var(--gold2)}
+
+/* SERVICES */
+#services{background:var(--ink)}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.srv{background:var(--ink);padding:2.6rem;position:relative;overflow:hidden;transition:background .3s}
+.srv:hover{background:var(--ink2)}
+.srv::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transition:.4s;transform-origin:bottom}
+.srv:hover::before{transform:scaleY(1)}
+.srv-n{position:absolute;top:1rem;right:1.5rem;font-family:'Playfair Display',serif;font-size:3.8rem;font-weight:900;color:rgba(212,168,67,.05);line-height:1;transition:.3s}
+.srv:hover .srv-n{color:rgba(212,168,67,.12)}
+.srv-ico{font-size:1.5rem;margin-bottom:1.5rem;display:block}
+.srv-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:.85rem;color:var(--txt)}
+.srv-desc{font-size:.84rem;line-height:1.8;color:var(--sub);margin-bottom:1.4rem}
+.srv-list{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.srv-list li{font-size:.78rem;color:var(--sub);display:flex;align-items:center;gap:.55rem}
+.srv-list li::before{content:'';width:4px;height:4px;background:var(--gold);border-radius:50%;flex-shrink:0}
+
+/* WHY */
+#why{background:var(--ink2)}
+.why-wrap{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.why-visual{position:relative;height:440px}
+.wv1{position:absolute;inset:0 0 26% 0;background:var(--ink3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.8rem}
+.wv1::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(212,168,67,.06),transparent)}
+.wv2{position:absolute;bottom:0;right:0;width:50%;height:30%;background:var(--ink4);border:1px solid rgba(212,168,67,.2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem}
+.wv-ln1{position:absolute;left:25%;bottom:30%;width:1px;height:14%;background:var(--border)}
+.wv-ln2{position:absolute;left:0;bottom:12%;right:50%;height:1px;background:var(--border)}
+.big-n{font-family:'Playfair Display',serif;font-size:4.8rem;font-weight:900;color:var(--gold);line-height:1;position:relative;z-index:1}
+.big-l{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sub);position:relative;z-index:1}
+.why-p{font-size:.9rem;line-height:1.9;color:var(--sub);margin-bottom:1.1rem}
+.why-pts{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-top:1.8rem}
+.wp{padding:.95rem 1rem;border:1px solid rgba(255,255,255,.05);transition:border-color .3s}
+.wp:hover{border-color:rgba(212,168,67,.3)}
+.wp-t{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.28rem;color:var(--txt)}
+.wp-d{font-size:.74rem;color:var(--sub);line-height:1.55}
+
+/* PROCESS */
+#process{background:var(--ink)}
+.proc-wrap{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.proc-wrap::before{content:'';position:absolute;top:1.8rem;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,67,.22),rgba(212,168,67,.22),transparent)}
+.step{text-align:center;padding:1.6rem .8rem}
+.step-n{width:3.6rem;height:3.6rem;border:1px solid rgba(212,168,67,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.4rem;font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);background:var(--ink);position:relative;z-index:1;transition:all .3s}
+.step:hover .step-n{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.step-t{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;color:var(--txt)}
+.step-d{font-size:.75rem;color:var(--sub);line-height:1.6}
+
+/* WORK */
+#work{background:var(--ink2);padding:7rem 5%}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.wc{background:var(--ink2);padding:2.2rem;border-top:2.5px solid transparent;transition:all .3s}
+.wc:hover{background:var(--ink3);border-top-color:var(--gold)}
+.wc-type{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.wc-name{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:700;margin-bottom:.6rem;color:var(--txt)}
+.wc-desc{font-size:.82rem;color:var(--sub);line-height:1.7;margin-bottom:1rem}
+.wc-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.wc-tag{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .55rem;border:1px solid rgba(212,168,67,.22);color:var(--sub)}
+
+/* CONTACT */
+#contact{background:var(--ink)}
+.ctc-wrap{display:grid;grid-template-columns:1fr 1.55fr;gap:5rem;align-items:start}
+.ctc-desc{font-size:.9rem;color:var(--sub);line-height:1.88;margin-bottom:2rem}
+.ctc-cards{display:flex;flex-direction:column;gap:.85rem}
+.ctc-card{display:flex;align-items:center;gap:1rem;padding:1rem 1.15rem;border:1px solid var(--border);background:var(--ink2);text-decoration:none;color:var(--txt);transition:all .3s}
+.ctc-card:hover{border-color:var(--gold);background:rgba(212,168,67,.04);transform:translateX(5px)}
+.cc-ico{width:40px;height:40px;border:1px solid rgba(212,168,67,.28);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold);transition:all .3s}
+.ctc-card:hover .cc-ico{background:rgba(212,168,67,.1)}
+.cc-lbl{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:.18rem}
+.cc-val{font-size:.86rem;color:var(--txt)}
+.cc-hint{font-size:.67rem;color:var(--gold);margin-top:.12rem}
+
+/* FORM */
+.fwrap{display:flex;flex-direction:column;gap:1.1rem}
+.fg{display:flex;flex-direction:column;gap:.42rem}
+.fg label{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:#C9B89A;font-weight:500}
+.fg input,.fg textarea{
+  background:#14141E;
+  border:1.5px solid rgba(212,168,67,.3);
+  color:#EDE8DC;
+  font-family:'DM Sans',sans-serif;
+  font-size:.95rem;
+  padding:.9rem 1.1rem;
+  outline:none;
+  width:100%;
+  display:block;
+  border-radius:0;
+  -webkit-appearance:none;
+  transition:border-color .3s,background .3s;
+}
+.fg input::placeholder,.fg textarea::placeholder{color:#4A4858}
+.fg input:focus,.fg textarea:focus{border-color:var(--gold);background:#1C1C2C}
+.fg input.err{border-color:#e55344!important;animation:shake .3s ease}
+.fg textarea{height:130px;resize:vertical}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.emsg{font-size:.68rem;color:#e55344;margin-top:.22rem;display:none}
+.emsg.on{display:block}
+.btn-send{width:100%;background:var(--gold);color:var(--ink);border:none;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:1.05rem;margin-top:.4rem;transition:all .3s;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.btn-send::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.16);transform:scaleX(0);transform-origin:left;transition:.4s}
+.btn-send:hover::after{transform:scaleX(1)}
+.btn-send:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(212,168,67,.28)}
+.btn-send:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.fnote{font-size:.7rem;color:var(--dim);text-align:center;margin-top:.5rem;line-height:1.6}
+.fok{display:none;border:1px solid rgba(76,175,80,.28);padding:1.2rem;text-align:center;font-size:.86rem;line-height:1.7;margin-top:.5rem}
+
+/* FOOTER */
+footer{background:var(--ink2);border-top:1px solid var(--border);padding:3.5rem 5% 2rem}
+.ft{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.05)}
+.f-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--gold);letter-spacing:.1em;margin-bottom:.4rem}
+.f-sub{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:.9rem}
+.f-desc{font-size:.8rem;color:#686058;line-height:1.8}
+.f-ct{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem}
+.fl{display:flex;flex-direction:column;gap:.52rem}
+.fl button{color:#686058;font-size:.8rem;background:none;border:none;font-family:'DM Sans',sans-serif;cursor:pointer;text-align:left;padding:0;transition:color .3s}
+.fl button:hover{color:var(--txt)}
+.fb{max-width:1100px;margin:0 auto;padding-top:1.8rem;display:flex;align-items:center;justify-content:space-between;font-size:.7rem;color:#585048;flex-wrap:wrap;gap:1rem}
+.socials{display:flex;gap:.55rem}
+.soc{width:28px;height:28px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#706860;text-decoration:none;transition:all .3s;font-size:.75rem}
+.soc:hover{border-color:var(--gold);color:var(--gold)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.vis{opacity:1;transform:none}
+
+/* RTL */
+[dir=rtl] .eyebrow::before{display:none}
+[dir=rtl] .eyebrow::after{content:'';width:22px;height:1px;background:var(--gold);flex-shrink:0}
+[dir=rtl] .h-eyebrow-line{display:none}
+[dir=rtl] .h-eyebrow::after{content:'';width:28px;height:1px;background:var(--gold);flex-shrink:0}
+[dir=rtl] .srv::before{left:auto;right:0;transform-origin:bottom}
+[dir=rtl] .ctc-card:hover{transform:translateX(-5px)}
+[dir=rtl] .fl button{text-align:right}
+
+/* ANIMATIONS */
+@keyframes shimmer{0%,100%{opacity:.05}50%{opacity:.18}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr}
+  .h-right{display:none}
+  .h-left{padding-top:8rem;padding-bottom:4rem}
+  .why-wrap{grid-template-columns:1fr;gap:3rem}
+  .why-visual{height:200px}
+  .wv1{flex-direction:row;gap:2rem}
+  .ctc-wrap{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-mid{display:none}
+  .srv-grid,.work-grid{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .proc-wrap{grid-template-columns:1fr 1fr}
+  .proc-wrap::before{display:none}
+  .frow{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr}
+  .fb{flex-direction:column;text-align:center}
+  .why-pts{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="NAV">
+  <a href="#" class="logo">HANA</a>
+  <ul class="nav-mid">
+    <li><button onclick="go('services')" id="nl0"></button></li>
+    <li><button onclick="go('why')" id="nl1"></button></li>
+    <li><button onclick="go('work')" id="nl2"></button></li>
+    <li><button onclick="go('contact')" id="nl3"></button></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-bar">
+      <button id="lb-en" class="on" onclick="setLang('en')">EN</button>
+      <button id="lb-ar" onclick="setLang('ar')">AR</button>
+      <button id="lb-tr" onclick="setLang('tr')">TR</button>
+    </div>
+    <button class="nav-cta" onclick="go('contact')" id="navCta"></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="h-glow"></div>
+  <div class="h-grid"></div>
+  <div class="h-left">
+    <div class="h-eyebrow"><div class="h-eyebrow-line"></div><span id="hEye"></span></div>
+    <h1><span id="hT1"></span><br><em id="hT2"></em><br><span class="stroke" id="hT3"></span></h1>
+    <p class="h-desc" id="hDesc"></p>
+    <div class="h-btns">
+      <button class="btn-gold" onclick="go('contact')" id="hC1"></button>
+      <button class="btn-border" onclick="go('services')" id="hC2"></button>
+    </div>
+  </div>
+  <div class="h-right">
+    <div style="position:relative">
+      <div class="device">
+        <div class="d-bar">
+          <div class="d-dot" style="background:#FF5F57"></div>
+          <div class="d-dot" style="background:#FEBC2E"></div>
+          <div class="d-dot" style="background:#28C840"></div>
+          <span style="margin-left:auto;font-size:.5rem;letter-spacing:.1em;color:var(--dim)">hana.studio</span>
+        </div>
+        <div class="d-body">
+          <div class="d-hero-blk"><span>HANA STUDIO</span></div>
+          <div class="d-row"><div class="d-blk"></div><div class="d-blk"></div></div>
+          <div class="d-lines"><div class="d-ln"></div><div class="d-ln"></div><div class="d-ln"></div></div>
+        </div>
+        <div class="d-badge" id="devBadge"></div>
+        <div class="d-tag"><div class="d-tag-n">5★</div><div class="d-tag-l">Rating</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-track" id="tickWrap"></div></div>
+
+<!-- STATS -->
+<div class="stats-bar reveal">
+  <div class="stats-inner">
+    <div class="stat-sep" style="padding:1rem"><div class="stat-n">200+</div><div class="stat-l" id="st0"></div></div>
+    <div class="stat-sep" style="padding:1rem"><div class="stat-n">98%</div><div class="stat-l" id="st1"></div></div>
+    <div class="stat-sep" style="padding:1rem"><div class="stat-n">5★</div><div class="stat-l" id="st2"></div></div>
+    <div style="padding:1rem"><div class="stat-n">72h</div><div class="stat-l" id="st3"></div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="reveal">
+  <div class="si">
+    <div class="eyebrow" id="sEye"></div>
+    <h2 class="sec-title"><span id="sT1"></span> <em id="sT2"></em></h2>
+    <div class="srv-grid" id="srvGrid"></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="reveal">
+  <div class="si">
+    <div class="why-wrap">
+      <div class="why-visual">
+        <div class="wv1">
+          <div style="position:relative;z-index:1;text-align:center">
+            <div class="big-n" id="wNum"></div>
+            <div class="big-l" id="wLbl"></div>
+          </div>
+        </div>
+        <div class="wv2">
+          <div class="big-n" style="font-size:2.6rem">100%</div>
+          <div class="big-l" id="wAcc"></div>
+        </div>
+        <div class="wv-ln1"></div>
+        <div class="wv-ln2"></div>
+      </div>
+      <div>
+        <div class="eyebrow" id="wEye"></div>
+        <h2 class="sec-title"><span id="wT1"></span> <em id="wT2"></em></h2>
+        <p class="why-p" id="wP1"></p>
+        <p class="why-p" id="wP2"></p>
+        <div class="why-pts" id="whyPts"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="reveal">
+  <div class="si">
+    <div style="text-align:center;margin-bottom:4rem">
+      <div class="eyebrow" style="justify-content:center" id="prEye"></div>
+      <h2 class="sec-title" style="max-width:100%;text-align:center;margin:0 auto"><span id="prT1"></span> <em id="prT2"></em></h2>
+    </div>
+    <div class="proc-wrap" id="procWrap"></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="reveal" style="padding:7rem 5%">
+  <div class="si">
+    <div class="eyebrow" id="woEye"></div>
+    <h2 class="sec-title"><span id="woT1"></span> <em id="woT2"></em></h2>
+    <div class="work-grid" id="workGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+  <div class="si">
+    <div class="ctc-wrap">
+      <div>
+        <div class="eyebrow" id="cEye"></div>
+        <h2 class="sec-title"><span id="cT1"></span> <em id="cT2"></em></h2>
+        <p class="ctc-desc" id="cDesc"></p>
+        <div class="ctc-cards">
+          <a class="ctc-card" href="https://wa.me/963981846259" target="_blank" rel="noopener">
+            <div class="cc-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div><div class="cc-lbl" id="waLbl"></div><div class="cc-val" dir="ltr">+963 981 846 259</div><div class="cc-hint" id="waHint"></div></div>
+          </a>
+          <a class="ctc-card" href="mailto:hanaaagirman4@gmail.com">
+            <div class="cc-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div><div class="cc-lbl" id="gmLbl"></div><div class="cc-val">hanaaagirman4@gmail.com</div><div class="cc-hint" id="gmHint"></div></div>
+          </a>
+        </div>
+      </div>
+      <!-- FORM -->
+      <div class="fwrap">
+        <div class="frow">
+          <div class="fg"><label id="lN"></label><input type="text" id="fName" maxlength="80" autocomplete="name"/><span class="emsg" id="eN"></span></div>
+          <div class="fg"><label id="lP"></label><input type="tel" id="fPhone" maxlength="20" inputmode="tel"/><span class="emsg" id="eP"></span></div>
+        </div>
+        <div class="fg"><label id="lE"></label><input type="email" id="fEmail" maxlength="120" autocomplete="email"/><span class="emsg" id="eE"></span></div>
+        <div class="fg"><label id="lM"></label><textarea id="fMsg" maxlength="2000"></textarea><span class="emsg" id="eMg"></span></div>
+        <button class="btn-send" id="sendBtn" onclick="submitForm()"><span id="sendTxt"></span></button>
+        <p class="fnote" id="fNote"></p>
+        <div class="fok" id="fOk"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <div class="f-logo">HANA</div>
+      <div class="f-sub" id="fSub"></div>
+      <p class="f-desc" id="fDesc"></p>
+    </div>
+    <div>
+      <div class="f-ct" id="fST"></div>
+      <div class="fl" id="fSL"></div>
+    </div>
+    <div>
+      <div class="f-ct" id="fLT"></div>
+      <div class="fl">
+        <button onclick="setLang('en')">English</button>
+        <button onclick="setLang('ar')">العربية</button>
+        <button onclick="setLang('tr')">Türkçe</button>
+      </div>
+    </div>
+  </div>
+  <div class="fb">
+    <span>© 2026 HANA Studio — <span id="fR"></span></span>
+    <div class="socials">
+      <a href="https://wa.me/963981846259" target="_blank" class="soc">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+      <a href="mailto:hanaaagirman4@gmail.com" class="soc">✉</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+/* TRANSLATIONS */
+var T={
+en:{dir:'ltr',
+ nav:['Services','Why HANA','Our Work','Contact'],cta:'Get a Quote',
+ hEye:'Premium Web Design Studio',
+ hT:['We Build','Extraordinary','Websites'],
+ hDesc:'HANA is a premium web design studio specializing in crafting exceptional, high-performance websites that leave a lasting impression — where aesthetics meet flawless functionality.',
+ h1:'Start Your Project',h2:'See Our Services',
+ devBadge:'Delivered Today',
+ ticker:['Premium Web Design','High-Performance Websites','Mobile-First Development','SEO Optimized','Custom UI/UX','Fast Delivery'],
+ stats:['Websites Built','Client Satisfaction','Average Rating','Max Delivery Hours'],
+ sEye:'What We Build',sT1:'Professional',sT2:'Web Solutions',
+ services:[
+  ['◈','Landing Page','High-converting single-page website to turn visitors into customers — fast, beautiful, and optimized.',['Custom responsive design','SEO & performance optimized','Smooth animations','< 2s load time','Contact form']],
+  ['▲','Business Website','Multi-page professional site establishing authority and building trust with your audience.',['Up to 10 pages','CMS integration','Blog / News section','Advanced SEO','Analytics setup']],
+  ['⬡','E-Commerce Store','Complete online store with everything you need to showcase products and close sales.',['Unlimited products','Secure payment gateway','Admin dashboard','Order management','Mobile PWA ready']],
+  ['✦','Portfolio Site','Stunning visual showcase designed to highlight your work and attract high-value clients.',['Immersive galleries','Project case studies','Custom animations','Smooth transitions','Personal branding']],
+  ['◉','SaaS / App Website','Marketing site for your software — designed to explain, persuade, and convert.',['Feature showcase','Pricing section','Demo booking','Conversion-focused CTA','A/B test ready']],
+  ['❖','Redesign & Revamp','Transform your outdated site into a modern, fast, conversion-optimized asset.',['Full visual overhaul','Performance audit','UX improvements','Speed optimization','SEO migration']],
+ ],
+ wEye:'Why Choose HANA',wT1:'Precision.',wT2:'Passion. Results.',
+ wNum:'200+',wLbl:'Websites Delivered',wAcc:'Client Satisfaction',
+ wP1:"We don't just build websites — we engineer digital experiences that reflect your brand, engage your audience, and drive measurable business growth.",
+ wP2:'Every pixel is intentional. Every line of code is optimized. From concept to launch, HANA delivers websites that are beautiful, fast, secure, and built to scale.',
+ wPts:[['🎨','Unique Design','100% custom — no templates, no shortcuts.'],['⚡','Peak Performance','Optimized for speed, SEO, and Core Web Vitals.'],['📱','Mobile-First','Pixel-perfect across every device.'],['🔒','Secure & Reliable','SSL, hardened security, 99.9% uptime.']],
+ prEye:'Our Workflow',prT1:'From Brief',prT2:'to Launch',
+ steps:[['01','Discovery','We study your brand, goals, and audience in depth.'],['02','Design','Custom UI/UX wireframes crafted for your brand.'],['03','Develop','Clean, optimized code built for performance.'],['04','Review','You test, we refine — until everything is perfect.'],['05','Launch','Go live with full SEO setup and support.']],
+ woEye:'Selected Work',woT1:'Projects That',woT2:'Define Excellence',
+ work:[
+  ['E-Commerce','LuxeBoutique Store','Full online store with custom pages, checkout, and inventory management.',['Shopify','Custom Theme','Stripe']],
+  ['Corporate','TechVision Group','Multilingual corporate website with blog and investor portal.',['React','Headless CMS','i18n']],
+  ['SaaS','LaunchPad App','High-converting SaaS landing with animated sections and A/B tested CTAs.',['Next.js','Framer Motion','Analytics']],
+  ['Portfolio','Architect Studio','Award-winning portfolio with immersive galleries and fluid transitions.',['GSAP','WebGL','Custom CMS']],
+  ['Restaurant','Golden Table','Restaurant site with live reservation, digital menu, and delivery.',['Booking API','PWA','Maps']],
+  ['Healthcare','MediCare Clinic','HIPAA-compliant clinic site with appointments and patient portal.',['Secure Forms','Booking','Dashboard']],
+ ],
+ cEye:'Start a Project',cT1:'Get Your Free',cT2:'Quote Today',
+ cDesc:"Tell us about your project and we'll send a detailed proposal within 24 hours.",
+ waLbl:'WhatsApp',waHint:'Click to chat on WhatsApp →',
+ gmLbl:'Email',gmHint:'Click to send an email →',
+ lN:'Full Name *',lP:'Phone Number *',lE:'Email Address *',lM:'Project Description *',
+ phN:'e.g. Sarah Johnson',phP:'e.g. +1 234 567 8900',phE:'e.g. sarah@company.com',phM:'Tell us about your website — type, goals, budget, timeline…',
+ sendBtn:'Send Request — Get Free Quote',sending:'Sending…',
+ fNote:'Sent directly to our team. We reply within 24 hours.',
+ fOk:"✓ Request sent!\nWe'll contact you within 24 hours with a detailed quote.",
+ eN:'Please enter your full name.',eP:'Please enter a valid phone number.',
+ eE:'Please enter a valid email address.',eMg:'Please describe your project.',
+ fSub:'Premium Web Design Studio',fDesc:'We build extraordinary websites for businesses that refuse to be ordinary.',
+ fST:'Services',fLT:'Language',rights:'All rights reserved.'
+},
+ar:{dir:'rtl',
+ nav:['خدماتنا','لماذا HANA','أعمالنا','تواصل'],cta:'احصل على عرض',
+ hEye:'استوديو تصميم مواقع احترافية',
+ hT:['نبني مواقع','استثنائية','لا تُنسى'],
+ hDesc:'HANA استوديو متخصص في تصميم وبناء أفضل أنواع المواقع باحتراف تام — حيث يلتقي التصميم الاستثنائي بالأداء الذي لا يُقارن.',
+ h1:'ابدأ مشروعك',h2:'استعرض خدماتنا',
+ devBadge:'تم التسليم اليوم',
+ ticker:['تصميم مواقع احترافية','مواقع عالية الأداء','تطوير Mobile-First','تحسين محركات البحث','UI/UX مخصص','تسليم سريع'],
+ stats:['موقع تم تسليمه','رضا العملاء','تقييم العملاء','أقصى وقت التسليم بالساعات'],
+ sEye:'ما نبنيه',sT1:'حلول',sT2:'ويب احترافية',
+ services:[
+  ['◈','صفحة هبوط','موقع أحادي الصفحة مصمم لتحويل الزوار إلى عملاء — سريع وجميل ومحسّن.',['تصميم متجاوب مخصص','SEO وتحسين الأداء','رسوم متحركة سلسة','تحميل أقل من 2 ثانية','نموذج تواصل']],
+  ['▲','موقع شركة','موقع احترافي متعدد الصفحات يرسّخ مكانتك ويبني ثقة جمهورك.',['حتى 10 صفحات','تكامل CMS','قسم مدونة وأخبار','SEO متقدم','إعداد تحليلات']],
+  ['⬡','متجر إلكتروني','متجر رقمي متكامل لعرض منتجاتك وإتمام المبيعات باحترافية.',['منتجات غير محدودة','بوابة دفع آمنة','لوحة تحكم كاملة','إدارة الطلبات','جاهز للتطبيق']],
+  ['✦','موقع معرض أعمال','عرض بصري مبهر لإبراز أعمالك واستقطاب العملاء ذوي القيمة العالية.',['معارض غامرة','دراسات حالة','رسوم متحركة مخصصة','انتقالات سلسة','هوية بصرية شخصية']],
+  ['◉','موقع SaaS/تطبيق','موقع تسويقي لمنتجك البرمجي — للشرح والإقناع والتحويل.',['عروض ميزات','أقسام تسعير','حجز عرض توضيحي','CTA محسّن','جاهز لاختبار A/B']],
+  ['❖','إعادة تصميم','حوّل موقعك القديم إلى أصل رقمي حديث وسريع ومحسّن.',['تجديد بصري كامل','مراجعة الأداء','تحسينات UX','تحسين السرعة','نقل SEO']],
+ ],
+ wEye:'لماذا تختار HANA',wT1:'دقة.',wT2:'شغف. نتائج.',
+ wNum:'200+',wLbl:'موقع تم تسليمه',wAcc:'رضا العملاء',
+ wP1:'لا نبني مواقع فحسب — نصنع تجارب رقمية تعكس هويتك التجارية وتستقطب جمهورك وتحقق نمواً حقيقياً قابلاً للقياس.',
+ wP2:'كل بكسل مقصود. كل سطر كود محسّن. من الفكرة إلى الإطلاق، تسلّم HANA مواقع جميلة وسريعة وآمنة ومصممة للنمو.',
+ wPts:[['🎨','تصميم فريد','مخصص 100% — لا قوالب، لا تنازلات.'],['⚡','أداء متفوق','محسّن للسرعة وSEO ومعايير Core Web Vitals.'],['📱','Mobile-First','مثالي على كل جهاز وشاشة.'],['🔒','آمن وموثوق','SSL، تأمين كامل، وضمان 99.9% uptime.']],
+ prEye:'منهجية عملنا',prT1:'من الموجز',prT2:'إلى الإطلاق',
+ steps:[['01','الاستيعاب','ندرس علامتك التجارية وأهدافك وجمهورك بعمق.'],['02','التصميم','نماذج UI/UX مصنوعة خصيصاً لهويتك.'],['03','التطوير','كود نظيف محسّن للأداء والتوسع.'],['04','المراجعة','أنت تختبر — نحن نحسّن حتى يصبح كل شيء مثالياً.'],['05','الإطلاق','إطلاق حي مع إعداد SEO كامل ودعم مستمر.']],
+ woEye:'أعمال مختارة',woT1:'مشاريع',woT2:'تعرّف التميز',
+ work:[
+  ['تجارة إلكترونية','متجر LuxeBoutique','متجر كامل بصفحات منتجات مخصصة وإدارة مخزون.',['Shopify','تصميم مخصص','Stripe']],
+  ['شركات','مجموعة TechVision','موقع شركة متعدد اللغات مع مدونة وبوابة المستثمرين.',['React','Headless CMS','i18n']],
+  ['SaaS','LaunchPad App','صفحة هبوط عالية التحويل مع أقسام متحركة.',['Next.js','Framer Motion','تحليلات']],
+  ['معرض أعمال','استوديو معمار','موقع محفظة حائز جوائز مع معارض غامرة.',['GSAP','WebGL','CMS مخصص']],
+  ['مطاعم','مطعم Golden Table','موقع مطعم مع حجز فوري وقائمة رقمية.',['Booking API','PWA','خرائط']],
+  ['رعاية صحية','عيادة MediCare','موقع عيادة آمن مع حجز مواعيد وبوابة مرضى.',['نماذج آمنة','حجز','Dashboard']],
+ ],
+ cEye:'ابدأ مشروعك',cT1:'احصل على عرض',cT2:'مجاني الآن',
+ cDesc:'أخبرنا عن مشروعك وسنرسل لك عرضاً تفصيلياً خلال 24 ساعة.',
+ waLbl:'واتساب',waHint:'انقر للتواصل على واتساب ←',
+ gmLbl:'البريد الإلكتروني',gmHint:'انقر لإرسال بريد إلكتروني ←',
+ lN:'الاسم الكامل *',lP:'رقم الهاتف *',lE:'البريد الإلكتروني *',lM:'وصف المشروع *',
+ phN:'مثال: أحمد محمد',phP:'مثال: 963981846259+',phE:'مثال: ahmed@company.com',phM:'أخبرنا عن موقعك — النوع والأهداف والميزانية والجدول الزمني…',
+ sendBtn:'أرسل الطلب — عرض مجاني',sending:'جاري الإرسال…',
+ fNote:'يُرسل مباشرة لفريقنا. نرد خلال 24 ساعة.',
+ fOk:'✓ تم إرسال طلبك!\nسيتواصل معك فريقنا خلال 24 ساعة بعرض تفصيلي.',
+ eN:'الرجاء إدخال اسمك الكامل.',eP:'الرجاء إدخال رقم هاتف صحيح.',
+ eE:'الرجاء إدخال بريد إلكتروني صحيح.',eMg:'الرجاء وصف مشروعك.',
+ fSub:'استوديو تصميم مواقع احترافية',fDesc:'نبني مواقع استثنائية للشركات التي ترفض أن تكون عادية.',
+ fST:'الخدمات',fLT:'اللغة',rights:'جميع الحقوق محفوظة.'
+},
+tr:{dir:'ltr',
+ nav:['Hizmetler','Neden HANA','Çalışmalar','İletişim'],cta:'Teklif Al',
+ hEye:'Premium Web Tasarım Stüdyosu',
+ hT:['Olağanüstü','Web Siteleri','İnşa Ediyoruz'],
+ hDesc:"HANA, kalıcı izlenim bırakan yüksek performanslı premium web siteleri tasarlamaya odaklanmış bir stüdyodur.",
+ h1:'Projenizi Başlatın',h2:'Hizmetleri Görün',
+ devBadge:'Bugün Teslim',
+ ticker:['Premium Web Tasarım','Yüksek Performanslı Siteler','Mobile-First Geliştirme','SEO Optimizasyonu','Özel UI/UX','Hızlı Teslimat'],
+ stats:['İnşa Edilen Site','Müşteri Memnuniyeti','Ortalama Puan','Maks. Teslimat Saati'],
+ sEye:'Ne İnşa Ediyoruz',sT1:'Profesyonel',sT2:'Web Çözümleri',
+ services:[
+  ['◈','Landing Page','Ziyaretçileri müşteriye dönüştürmek için hızlı ve optimize edilmiş tek sayfalık site.',['Özel responsive tasarım','SEO ve performans','Akıcı animasyonlar','2sn altı yüklenme','İletişim formu']],
+  ['▲','Kurumsal Website','Otoritenizi pekiştiren ve güven inşa eden çok sayfalı profesyonel site.',['10 sayfaya kadar','CMS entegrasyonu','Blog/Haber bölümü','Gelişmiş SEO','Analitik kurulumu']],
+  ['⬡','E-Ticaret Mağazası','Ürünlerinizi sergilemek ve satışları tamamlamak için eksiksiz online mağaza.',['Sınırsız ürün','Güvenli ödeme','Admin paneli','Sipariş yönetimi','Mobil PWA']],
+  ['✦','Portfolyo Sitesi','Çalışmalarınızı öne çıkarmak için çarpıcı görsel vitrin.',['Sürükleyici galeriler','Proje vaka çalışmaları','Özel animasyonlar','Akıcı geçişler','Kişisel marka']],
+  ['◉','SaaS / Uygulama Sitesi','Yazılım ürününüz için açıklayan, ikna eden ve dönüştüren pazarlama sitesi.',['Özellik vitrini','Fiyatlandırma','Demo rezervasyonu','Dönüşüm odaklı CTA','A/B test hazır']],
+  ['❖','Yeniden Tasarım','Eski sitenizi modern, hızlı ve optimize edilmiş bir varlığa dönüştürün.',['Tam görsel yenileme','Performans denetimi','UX iyileştirmeleri','Hız optimizasyonu','SEO migrasyonu']],
+ ],
+ wEye:'Neden HANA',wT1:'Hassasiyet.',wT2:'Tutku. Sonuç.',
+ wNum:'200+',wLbl:'Teslim Edilen Site',wAcc:'Müşteri Memnuniyeti',
+ wP1:"Sadece web sitesi yapmıyoruz — marka kimliğinizi yansıtan ve ölçülebilir iş büyümesi sağlayan dijital deneyimler tasarlıyoruz.",
+ wP2:'Her piksel kasıtlıdır. Her kod satırı optimize edilmiştir. Konseptten lansmana kadar HANA güzel, hızlı, güvenli siteler teslim eder.',
+ wPts:[['🎨','Özgün Tasarım','%100 özel — şablon yok, kısayol yok.'],['⚡','Üstün Performans','Hız, SEO ve Core Web Vitals için optimize.'],['📱','Mobile-First','Her cihazda mükemmel görünüm.'],['🔒','Güvenli','SSL, güvenlik sertleştirme, %99.9 uptime.']],
+ prEye:'İş Akışımız',prT1:'Briften',prT2:'Lansmana',
+ steps:[['01','Keşif','Markanızı, hedeflerinizi ve kitlenizi derinlemesine inceliyoruz.'],['02','Tasarım','Markanız için özel UI/UX tasarım hazırlıyoruz.'],['03','Geliştirme','Performans için optimize edilmiş temiz kod.'],['04','İnceleme','Siz test edin — her şey mükemmel olana kadar iyileştiriyoruz.'],['05','Lansman','SEO kurulumu ve destekle yayına alıyoruz.']],
+ woEye:'Seçili Projeler',woT1:'Mükemmelliği',woT2:'Tanımlayan İşler',
+ work:[
+  ['E-Ticaret','LuxeBoutique Mağaza','Özel sayfalar ve stok yönetimiyle tam online mağaza.',['Shopify','Özel Tema','Stripe']],
+  ['Kurumsal','TechVision Group','Blog ve yatırımcı portalıyla çok dilli kurumsal site.',['React','Headless CMS','i18n']],
+  ['SaaS','LaunchPad App','Yüksek dönüşümlü SaaS sayfası.',['Next.js','Framer Motion','Analitik']],
+  ['Portfolyo','Mimar Stüdyosu','Ödüllü portfolyo sitesi.',['GSAP','WebGL','Özel CMS']],
+  ['Restoran','Golden Table','Rezervasyon ve dijital menüyle restoran sitesi.',['Booking API','PWA','Haritalar']],
+  ['Sağlık','MediCare Kliniği','Randevu ve hasta portalıyla güvenli klinik sitesi.',['Güvenli Formlar','Rezervasyon','Dashboard']],
+ ],
+ cEye:'Proje Başlat',cT1:'Bugün Ücretsiz',cT2:'Teklif Alın',
+ cDesc:"Projenizi anlatın, 24 saat içinde detaylı teklif gönderelim.",
+ waLbl:'WhatsApp',waHint:"WhatsApp'ta yazışın →",
+ gmLbl:'E-posta',gmHint:'E-posta gönderin →',
+ lN:'Adınız *',lP:'Telefon Numarası *',lE:'E-posta Adresiniz *',lM:'Proje Açıklaması *',
+ phN:'ör. Ahmet Yılmaz',phP:'ör. +90 555 123 4567',phE:'ör. ahmet@sirket.com',phM:'Siteniz hakkında — tür, hedefler, bütçe, zaman çizelgesi…',
+ sendBtn:'Talebi Gönder — Ücretsiz Teklif',sending:'Gönderiliyor…',
+ fNote:'Ekibimize doğrudan iletilir. 24 saat içinde yanıt veririz.',
+ fOk:'✓ Talebiniz gönderildi!\nEkibimiz 24 saat içinde detaylı teklifle iletişime geçecek.',
+ eN:'Lütfen adınızı girin.',eP:'Lütfen geçerli telefon girin.',
+ eE:'Lütfen geçerli e-posta girin.',eMg:'Lütfen projenizi açıklayın.',
+ fSub:'Premium Web Tasarım Stüdyosu',fDesc:'Sıradanlığı reddeden işletmeler için olağanüstü siteler inşa ediyoruz.',
+ fST:'Hizmetler',fLT:'Dil',rights:'Tüm hakları saklıdır.'
+}};
+
+/* HELPERS */
+var lang='en';
+function el(id){return document.getElementById(id)||null}
+function T_(id,v){var e=el(id);if(e)e.textContent=String(v==null?'':v)}
+function H_(id,v){var e=el(id);if(e)e.innerHTML=String(v||'')}
+function P_(id,v){var e=el(id);if(e)e.placeholder=String(v||'')}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+/* RENDER FUNCTIONS */
+function buildTicker(t){
+  var items=(t.ticker.concat(t.ticker)).map(function(s){
+    return '<span class="t-item">'+s+'</span>';
+  }).join('');
+  H_('tickWrap',items);
+}
+
+function buildSrv(t){
+  var h='';
+  for(var i=0;i<t.services.length;i++){
+    var s=t.services[i];
+    var li='';
+    var feats=s[3]||[];
+    for(var j=0;j<feats.length;j++) li+='<li>'+feats[j]+'</li>';
+    h+='<div class="srv">'+
+      '<div class="srv-n">0'+(i+1)+'</div>'+
+      '<span class="srv-ico">'+s[0]+'</span>'+
+      '<div class="srv-name">'+s[1]+'</div>'+
+      '<p class="srv-desc">'+s[2]+'</p>'+
+      '<ul class="srv-list">'+li+'</ul>'+
+    '</div>';
+  }
+  H_('srvGrid',h);
+}
+
+function buildWhyPts(t){
+  var h='';
+  for(var i=0;i<t.wPts.length;i++){
+    var p=t.wPts[i];
+    h+='<div class="wp"><div class="wp-t">'+p[0]+' '+p[1]+'</div><p class="wp-d">'+p[2]+'</p></div>';
+  }
+  H_('whyPts',h);
+}
+
+function buildProc(t){
+  var h='';
+  for(var i=0;i<t.steps.length;i++){
+    var s=t.steps[i];
+    h+='<div class="step"><div class="step-n">'+s[0]+'</div><div class="step-t">'+s[1]+'</div><p class="step-d">'+s[2]+'</p></div>';
+  }
+  H_('procWrap',h);
+}
+
+function buildWork(t){
+  var h='';
+  for(var i=0;i<t.work.length;i++){
+    var w=t.work[i];
+    var tags='';
+    var tg=w[3]||[];
+    for(var j=0;j<tg.length;j++) tags+='<span class="wc-tag">'+tg[j]+'</span>';
+    h+='<div class="wc"><div class="wc-type">'+w[0]+'</div><div class="wc-name">'+w[1]+'</div><p class="wc-desc">'+w[2]+'</p><div class="wc-tags">'+tags+'</div></div>';
+  }
+  H_('workGrid',h);
+}
+
+function buildFooterSrv(t){
+  var h='';
+  for(var i=0;i<Math.min(4,t.services.length);i++){
+    h+='<button onclick="go(\'services\')">'+t.services[i][1]+'</button>';
+  }
+  H_('fSL',h);
+}
+
+/* SET LANGUAGE */
+function setLang(l){
+  try{
+    if(!T[l]) return;
+    lang=l;
+    var t=T[l];
+    document.documentElement.lang=l;
+    document.documentElement.dir=t.dir;
+
+    /* nav */
+    for(var i=0;i<4;i++) T_('nl'+i,t.nav[i]);
+    T_('navCta',t.cta);
+
+    /* hero */
+    T_('hEye',t.hEye);
+    T_('hT1',t.hT[0]); T_('hT2',t.hT[1]); T_('hT3',t.hT[2]);
+    T_('hDesc',t.hDesc);
+    T_('hC1',t.h1); T_('hC2',t.h2);
+    T_('devBadge',t.devBadge);
+
+    /* ticker & stats */
+    buildTicker(t);
+    for(var i=0;i<4;i++) T_('st'+i,t.stats[i]);
+
+    /* services */
+    T_('sEye',t.sEye); T_('sT1',t.sT1); T_('sT2',t.sT2);
+    buildSrv(t);
+
+    /* why */
+    T_('wEye',t.wEye); T_('wT1',t.wT1); T_('wT2',t.wT2);
+    T_('wNum',t.wNum); T_('wLbl',t.wLbl); T_('wAcc',t.wAcc);
+    T_('wP1',t.wP1); T_('wP2',t.wP2);
+    buildWhyPts(t);
+
+    /* process */
+    T_('prEye',t.prEye); T_('prT1',t.prT1); T_('prT2',t.prT2);
+    buildProc(t);
+
+    /* work */
+    T_('woEye',t.woEye); T_('woT1',t.woT1); T_('woT2',t.woT2);
+    buildWork(t);
+
+    /* contact */
+    T_('cEye',t.cEye); T_('cT1',t.cT1); T_('cT2',t.cT2); T_('cDesc',t.cDesc);
+    T_('waLbl',t.waLbl); T_('waHint',t.waHint);
+    T_('gmLbl',t.gmLbl); T_('gmHint',t.gmHint);
+
+    /* form */
+    T_('lN',t.lN); T_('lP',t.lP); T_('lE',t.lE); T_('lM',t.lM);
+    P_('fName',t.phN); P_('fPhone',t.phP); P_('fEmail',t.phE); P_('fMsg',t.phM);
+    T_('sendTxt',t.sendBtn);
+    T_('fNote',t.fNote);
+    T_('eN',t.eN); T_('eP',t.eP); T_('eE',t.eE); T_('eMg',t.eMg);
+
+    /* footer */
+    T_('fSub',t.fSub); T_('fDesc',t.fDesc);
+    T_('fST',t.fST); T_('fLT',t.fLT); T_('fR',t.rights);
+    buildFooterSrv(t);
+
+    /* lang buttons */
+    ['en','ar','tr'].forEach(function(x){
+      var b=el('lb-'+x);
+      if(b) b.className=(x===l)?'on':'';
+    });
+
+    /* reset form */
+    var ok=el('fOk'); if(ok) ok.style.display='none';
+
+  }catch(err){
+    console.error('setLang error:',err);
+  }
+}
+
+/* SCROLL */
+window.addEventListener('scroll',function(){
+  try{
+    var n=el('NAV');
+    if(n) n.classList.toggle('solid',window.scrollY>60);
+  }catch(e){}
+});
+
+function go(id){
+  try{
+    var e=el(id);
+    if(e) e.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){}
+}
+
+/* REVEAL */
+try{
+  var obs=new IntersectionObserver(function(ens){
+    ens.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}
+    });
+  },{threshold:0.07});
+  document.querySelectorAll('.reveal').forEach(function(e){obs.observe(e);});
+}catch(e){}
+
+/* PHONE — digits only */
+try{
+  var ph=el('fPhone');
+  if(ph) ph.addEventListener('input',function(){
+    this.value=this.value.replace(/[^\d\s\+\-\(\)]/g,'');
+  });
+}catch(e){}
+
+/* FORM VALIDATION & SUBMIT */
+function showErr(id,on){
+  var e=el(id); if(e) e.className=on?'emsg on':'emsg';
+  var map={eN:'fName',eP:'fPhone',eE:'fEmail',eMg:'fMsg'};
+  if(map[id]){var f=el(map[id]);if(f) f.className=on?'err':'';}
+}
+function clearErrs(){['eN','eP','eE','eMg'].forEach(function(i){showErr(i,false);});}
+function getV(id){var e=el(id);return e?e.value.trim():'';}
+function okPhone(p){var d=p.replace(/\D/g,'');return d.length>=7&&d.length<=15&&/^[\d\s\+\-\(\)]+$/.test(p);}
+function okEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);}
+
+function submitForm(){
+  try{
+    var t=T[lang];
+    clearErrs();
+    var name=getV('fName'),phone=getV('fPhone'),email=getV('fEmail'),msg=getV('fMsg');
+    var ok=true;
+    if(name.length<2){showErr('eN',true);ok=false;}
+    if(!okPhone(phone)){showErr('eP',true);ok=false;}
+    if(!okEmail(email)){showErr('eE',true);ok=false;}
+    if(msg.length<5){showErr('eMg',true);ok=false;}
+    if(!ok){
+      var first=document.querySelector('.fg input.err,.fg textarea.err');
+      if(first) first.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+
+    var btn=el('sendBtn'),st=el('sendTxt');
+    if(btn) btn.disabled=true;
+    if(st) st.textContent=t.sending;
+
+    /* FormSubmit with _template=table for organised email */
+    var fd=new FormData();
+    fd.append('name',   name);
+    fd.append('phone',  phone);
+    fd.append('email',  email);
+    fd.append('message',msg);
+    fd.append('_subject','New Request — '+name+' | HANA Studio');
+    fd.append('_captcha','false');
+    fd.append('_template','table');
+    fd.append('_autoresponse',
+      lang==='ar'
+        ? 'شكراً '+name+'! استلمنا طلبك وسنتواصل معك خلال 24 ساعة. — HANA Studio'
+        : lang==='tr'
+        ? 'Merhaba '+name+'! Talebinizi aldık ve 24 saat içinde yanıt vereceğiz. — HANA Studio'
+        : 'Hi '+name+'! We received your request and will respond within 24 hours. — HANA Studio'
+    );
+
+    fetch('https://formsubmit.co/ajax/hanaaagirman4@gmail.com',{
+      method:'POST',body:fd,headers:{'Accept':'application/json'}
+    })
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d&&(d.success==='true'||d.success===true)) onOk(t);
+      else onFail(btn,st,t);
+    })
+    .catch(function(){onFail(btn,st,t);});
+
+  }catch(err){console.error('submit:',err);}
+}
+
+function onOk(t){
+  try{
+    ['fName','fPhone','fEmail','fMsg'].forEach(function(id){var e=el(id);if(e)e.value='';});
+    clearErrs();
+    var ok=el('fOk');
+    if(ok){
+      ok.style.background='rgba(76,175,80,.08)';
+      ok.style.borderColor='rgba(76,175,80,.3)';
+      ok.style.color='#4caf50';
+      ok.innerHTML=(t.fOk||'').replace(/\n/g,'<br>');
+      ok.style.display='block';
+      ok.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    var btn=el('sendBtn'),st=el('sendTxt');
+    if(btn) btn.disabled=false;
+    if(st) st.textContent=t.sendBtn;
+    setTimeout(function(){var o=el('fOk');if(o)o.style.display='none';},9000);
+  }catch(e){}
+}
+
+function onFail(btn,st,t){
+  try{
+    if(btn) btn.disabled=false;
+    if(st) st.textContent=t?t.sendBtn:'Send';
+    var ok=el('fOk');
+    if(ok){
+      ok.style.background='rgba(229,83,52,.07)';
+      ok.style.borderColor='rgba(229,83,52,.28)';
+      ok.style.color='#e55344';
+      ok.textContent=lang==='ar'?'حدث خطأ. حاول مجدداً أو تواصل عبر واتساب.':
+                     lang==='tr'?'Hata oluştu. Lütfen tekrar deneyin ya da WhatsApp\'tan yazın.':
+                     'Something went wrong. Please try again or contact us via WhatsApp.';
+      ok.style.display='block';
+      setTimeout(function(){var o=el('fOk');if(o)o.style.display='none';},7000);
+    }
+  }catch(e){}
+}
+
+/* INIT */
+document.addEventListener('DOMContentLoaded',function(){
+  setLang('en');
+});
+
+</script>
+</body>
+</html>
